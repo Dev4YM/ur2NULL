@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uR2NULL - You Are Too Null</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-slow {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Educational Warning Banner -->
+        <div class="bg-yellow-500/20 border-2 border-yellow-500 rounded-xl p-4 mb-6 backdrop-blur-lg">
+            <div class="flex items-start space-x-3">
+                <svg class="w-6 h-6 text-yellow-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <div class="flex-1">
+                    <h3 class="text-yellow-400 font-bold text-lg mb-1">⚠️ Educational Demonstration Only</h3>
+                    <p class="text-yellow-100 text-sm">
+                        This page demonstrates browser fingerprinting for <strong>educational purposes only</strong>. 
+                        No data is stored or shared. This shows what <em>any website</em> can collect about you without permission.
+                        <a href="https://github.com/Dev4YM/ur2NULL" target="_blank" class="underline hover:text-white">Learn more on GitHub</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-7xl font-bold mb-4">
+                <span class="gradient-text">uR2NULL</span>
+            </h1>
+            <p class="text-2xl text-gray-300 mb-3 font-semibold">You Are Too Null</p>
+            <p class="text-base text-gray-400 max-w-4xl mx-auto mb-3">
+                Right now, this page is collecting <strong class="text-purple-400" id="signal-count-header">100+</strong> signals about your device, browser, network, and environment.
+            </p>
+            <p class="text-sm text-gray-500 max-w-4xl mx-auto">
+                No permission needed. No exploits. Just legitimate browser APIs that <em>every website can access</em>.
+            </p>
+        </header>
+
+        <!-- Status Card -->
+        <div id="status-card" class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 mb-8 border border-white/20 shadow-2xl">
+            <div class="flex items-center justify-center space-x-4">
+                <div id="status-spinner" class="pulse-slow">
+                    <svg class="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 id="status-title" class="text-3xl font-semibold">Collecting Signals...</h2>
+                    <p id="status-description" class="text-gray-300 text-lg">Gathering browser information</p>
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                    <div id="progress-bar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="hidden">
+            <!-- Tab Navigation -->
+            <div class="bg-white/10 backdrop-blur-lg rounded-t-2xl border-x border-t border-white/20 shadow-2xl">
+                <div class="flex space-x-1 p-2">
+                    <button onclick="switchTab('overview')" id="tab-overview" class="tab-button flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-200 bg-white/20 text-white">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Overview
+                    </button>
+                    <button onclick="switchTab('inferences')" id="tab-inferences" class="tab-button flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-200 hover:bg-white/10 text-gray-300">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Inferences
+                    </button>
+                    <button onclick="switchTab('evidence')" id="tab-evidence" class="tab-button flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-200 hover:bg-white/10 text-gray-300">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Evidence
+                    </button>
+                    <button onclick="switchTab('signals')" id="tab-signals" class="tab-button flex-1 px-6 py-4 rounded-xl font-semibold transition-all duration-200 hover:bg-white/10 text-gray-300">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Raw Signals
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="bg-white/10 backdrop-blur-lg rounded-b-2xl border-x border-b border-white/20 shadow-2xl p-8">
+                
+                <!-- Overview Tab -->
+                <div id="content-overview" class="tab-content active">
+                    <h2 class="text-4xl font-bold mb-6 text-purple-300">Who You Are (According to Your Browser)</h2>
+                    
+                    <div class="prose prose-invert max-w-none">
+                        <div id="overview-content" class="space-y-6">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inferences Tab -->
+                <div id="content-inferences" class="tab-content">
+                    <h2 class="text-4xl font-bold mb-6 text-purple-300">Statistical Inferences</h2>
+                    <p class="text-gray-400 mb-6">These are probabilistic claims based on the signals collected. Each has a confidence score.</p>
+                    
+                    <div id="inferences-list" class="space-y-4">
+                        <!-- Inferences will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Evidence Tab -->
+                <div id="content-evidence" class="tab-content">
+                    <h2 class="text-4xl font-bold mb-6 text-purple-300">Detailed Evidence</h2>
+                    <p class="text-gray-400 mb-6">Organized breakdown of all collected signals by category.</p>
+                    
+                    <div id="evidence-categories" class="space-y-6">
+                        <!-- Evidence will be organized here -->
+                    </div>
+                </div>
+
+                <!-- Raw Signals Tab -->
+                <div id="content-signals" class="tab-content">
+                    <h2 class="text-4xl font-bold mb-6 text-purple-300">Raw Signal Data</h2>
+                    <p class="text-gray-400 mb-4">
+                        Complete JSON dump of all <span id="total-signal-count" class="font-bold text-purple-400">0</span> signals collected.
+                    </p>
+                    <div class="mb-4">
+                        <button onclick="copySignals()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg transition">
+                            Copy JSON
+                        </button>
+                        <button onclick="downloadSignals()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition ml-2">
+                            Download JSON
+                        </button>
+                    </div>
+                    <pre class="bg-black/30 p-6 rounded-lg overflow-x-auto text-xs text-gray-300"><code id="signals-json"></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-gray-400 text-sm space-y-2">
+            <p class="font-semibold">All collection is transparent and uses only legitimate browser APIs.</p>
+            <p>No exploits. No tracking. No dark patterns. Just a mirror.</p>
+            <p class="text-xs text-gray-500 mt-4">
+                Learn more: <a href="https://github.com/Dev4YM/ur2NULL" class="text-purple-400 hover:text-purple-300">GitHub</a> | 
+                <a href="../SIGNALS_EXPLAINED.md" class="text-purple-400 hover:text-purple-300">What Each Signal Reveals</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="collector.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
